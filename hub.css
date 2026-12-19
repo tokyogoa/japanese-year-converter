@@ -48,8 +48,8 @@ main{flex:1;width:min(1080px,100%);margin:0 auto;padding:0 clamp(24px,6vw,64px);
 .today strong{color:var(--ink);font-weight:600}
 
 /* the converter: two masses, one slit of light between */
-.converter{position:relative;display:flex;align-items:flex-end;justify-content:center;
-  gap:clamp(28px,7vw,88px);width:100%}
+.converter{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:end;gap:clamp(14px,4vw,56px);width:100%}
 .converter::before{content:"";position:absolute;left:50%;top:-18%;bottom:-14%;width:1px;
   background:linear-gradient(180deg,transparent,var(--hair) 22%,var(--hair) 78%,transparent)}
 .side label{display:block;margin-bottom:18px;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.34em;text-indent:.34em}
@@ -58,12 +58,12 @@ main{flex:1;width:min(1080px,100%);margin:0 auto;padding:0 clamp(24px,6vw,64px);
 .value:focus-within{border-bottom-color:var(--ink)}
 .value input,.value select{border:0;background:transparent;text-align:center;padding:0;
   font-weight:200;letter-spacing:.01em;font-variant-numeric:tabular-nums}
-.side{flex:1 1 0;min-width:0}
-.value input{width:4.3ch;min-width:0;font-size:clamp(40px,9vw,80px);line-height:1}
+.side{min-width:0}
+.value input{width:4.4ch;min-width:0;font-size:clamp(32px,8.5vw,76px);line-height:1}
 .value span{font-size:clamp(15px,2.4vw,20px);font-weight:300;color:var(--muted)}
-.value select{appearance:none;-webkit-appearance:none;font-size:clamp(26px,5.5vw,48px);line-height:1.15;
+.value select{appearance:none;-webkit-appearance:none;min-width:0;font-size:clamp(20px,5vw,44px);line-height:1.15;
   font-weight:300;cursor:pointer}
-.era input{width:2.3ch}
+.era input{width:1.7ch}
 .equals{position:relative;font-size:clamp(22px,4vw,34px);font-weight:200;color:var(--muted);
   padding-bottom:26px;background:transparent}
 input:focus,select:focus{outline:none}
@@ -99,10 +99,11 @@ footer a:hover{color:var(--ink)}
 @media(max-width:560px){
   header,footer{padding:20px 22px}
   main{padding:0 20px}
-  .converter{gap:16px}
+  main{padding:0 16px}
+  .converter{gap:10px}
   .value{gap:3px;padding-bottom:10px}
-  .value input{font-size:clamp(34px,10.5vw,44px)}
-  .value select{font-size:clamp(22px,7vw,30px)}
+  .value input{font-size:9vw}
+  .value select{font-size:5.8vw}
   .value span{font-size:14px}
   .equals{font-size:18px;padding-bottom:14px}
   .apps{gap:6px 22px;font-size:13.5px}
