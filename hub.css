@@ -119,7 +119,6 @@ input:focus,select:focus{outline:none;border-color:var(--blue);background:#fff;b
 .app-icon.gold{background:var(--gold-soft);color:var(--gold)}
 .app-icon.green{background:var(--green-soft);color:var(--green)}
 .app-icon.slate{background:var(--slate-soft);color:#526774}
-.app-icon.red{background:var(--red-soft);color:var(--red)}
 .app-text{display:grid;gap:4px;min-width:0}
 .app-text strong{font-size:17px;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .app-text small{color:var(--muted);font-size:13.5px;line-height:1.4}

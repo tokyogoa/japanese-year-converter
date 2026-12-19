@@ -26,7 +26,7 @@ const I18N = {
     ageFuture: "生年月日が基準日より後です。",
     appsTitle: "よく使うアプリ", appsSub: "タップしてすぐ開く",
     appEnglish: "英語を少しずつ、毎日", appSosiName: "서시유학", appSosi: "セブ留学の総費用を先に公開",
-    appParking: "東京の無料駐車スポット探し", appPdf: "PDFを手早く整える", appLogos: "聖書通読の記録",
+    appParking: "東京の無料駐車スポット探し", appPdf: "PDFを手早く整える",
     appAge: "このページですぐ計算", appsNote: "新しいアプリができたら、ここに足していきます。",
     about: "サイト概要", guide: "利用ガイド", privacy: "プライバシー",
     title: "和暦・西暦変換と便利ツール | wareki.org"
@@ -45,7 +45,7 @@ const I18N = {
     ageFuture: "생년월일이 기준일보다 뒤예요.",
     appsTitle: "자주 쓰는 앱", appsSub: "눌러서 바로 열기",
     appEnglish: "영어를 조금씩, 매일", appSosiName: "서시유학", appSosi: "세부 유학 총비용을 먼저 공개",
-    appParking: "도쿄 무료 주차 자리 찾기", appPdf: "PDF를 빠르게 다듬기", appLogos: "성경 통독 기록",
+    appParking: "도쿄 무료 주차 자리 찾기", appPdf: "PDF를 빠르게 다듬기",
     appAge: "이 페이지에서 바로 계산", appsNote: "새 앱이 생기면 여기에 하나씩 더해갈게요.",
     about: "사이트 소개", guide: "이용 안내", privacy: "개인정보",
     title: "와레키·서력 변환과 편리한 도구 | wareki.org"
@@ -64,7 +64,7 @@ const I18N = {
     ageFuture: "Date of birth is after the reference date.",
     appsTitle: "Apps I use often", appsSub: "Tap to open",
     appEnglish: "A little English, every day", appSosiName: "Sosi Abroad", appSosi: "Cebu study costs, up front",
-    appParking: "Free parking spots in Tokyo", appPdf: "Tidy up PDFs quickly", appLogos: "Bible reading record",
+    appParking: "Free parking spots in Tokyo", appPdf: "Tidy up PDFs quickly",
     appAge: "Calculate on this page", appsNote: "New apps will be added here as they arrive.",
     about: "About", guide: "Guide", privacy: "Privacy",
     title: "Wareki converter and handy tools | wareki.org"
@@ -83,7 +83,7 @@ const I18N = {
     ageFuture: "出生日期晚于基准日。",
     appsTitle: "常用应用", appsSub: "点按打开",
     appEnglish: "每天学一点英语", appSosiName: "서시유학", appSosi: "先公开宿务留学总费用",
-    appParking: "东京免费停车位", appPdf: "快速整理 PDF", appLogos: "圣经通读记录",
+    appParking: "东京免费停车位", appPdf: "快速整理 PDF",
     appAge: "在本页直接计算", appsNote: "新应用会陆续加到这里。",
     about: "关于本站", guide: "使用指南", privacy: "隐私",
     title: "和历・西历转换与便利工具 | wareki.org"
