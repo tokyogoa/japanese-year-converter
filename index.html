@@ -5,12 +5,12 @@
   <meta name="google-site-verification" content="Em2q1CYUAlaiShgDdyh86jmnDAynYRqLV78RFR4fSFI">
   <meta name="naver-site-verification" content="4526011b1e02dcfcf4d5e922d0403070d6df0524">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>和暦・西暦変換と便利ツール | wareki.org</title>
-  <meta name="description" content="令和・平成・昭和・大正・明治の和暦と西暦を瞬時に変換。年齢計算と、毎日使う便利なウェブアプリへの入口をひとつにまとめました。">
+  <title>和暦・西暦変換 | wareki.org</title>
+  <meta name="description" content="令和・平成・昭和・大正・明治の和暦と西暦を瞬時に変換。">
   <link rel="canonical" href="https://www.wareki.org/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="和暦・西暦変換と便利ツール | wareki.org">
-  <meta property="og:description" content="和暦・西暦変換、年齢計算、便利なウェブアプリをひとつの入口に。">
+  <meta property="og:title" content="和暦・西暦変換 | wareki.org">
+  <meta property="og:description" content="和暦と西暦を瞬時に変換。">
   <meta property="og:url" content="https://www.wareki.org/">
   <meta name="theme-color" content="#eff1f3">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -20,21 +20,14 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="/hub.css?v=2">
+  <link rel="stylesheet" href="/hub.css?v=3">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebApplication","name":"wareki.org","url":"https://www.wareki.org/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#apps" data-i18n="skip">アプリへ移動</a>
-
-  <header class="topbar">
-    <a class="brand" href="/" aria-label="wareki.org">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><circle cx="8.2" cy="14" r="1.15" class="dot"/><circle cx="12" cy="14" r="1.15" class="dot"/><circle cx="15.8" cy="14" r="1.15" class="dot heart"/></svg>
-      </span>
-      <span class="brand-name">wareki<span class="brand-dot">.</span>org</span>
-    </a>
+  <header>
+    <a class="brand" href="/">wareki<span>.</span>org</a>
     <nav class="lang" aria-label="Language">
       <button type="button" data-lang="ja">JA</button>
       <button type="button" data-lang="ko">KO</button>
@@ -43,132 +36,53 @@
     </nav>
   </header>
 
-  <main class="layout">
-    <section class="intro">
-      <p class="eyebrow" data-i18n="eyebrow">毎日使う道具を、ひとつの入口に</p>
-      <h1 data-i18n="headline">開いてすぐ、使える。</h1>
-      <p class="today" id="today-line" aria-live="polite"></p>
+  <main>
+    <p class="today" id="today-line" aria-live="polite"></p>
+
+    <section class="converter" aria-label="Converter">
+      <div class="side">
+        <label for="western-year" data-i18n="western">西暦</label>
+        <div class="value"><input id="western-year" type="number" inputmode="numeric" min="1868" max="9999" autocomplete="off"><span data-i18n="yearUnit">年</span></div>
+      </div>
+      <div class="equals" aria-hidden="true">=</div>
+      <div class="side">
+        <label for="era-year" data-i18n="wareki">和暦</label>
+        <div class="value era">
+          <select id="era-select" aria-label="Era"></select>
+          <input id="era-year" type="number" inputmode="numeric" min="1" max="999" autocomplete="off"><span data-i18n="yearUnit">年</span>
+        </div>
+      </div>
     </section>
 
-    <div class="grid">
-      <div class="column">
-        <section class="card converter" aria-labelledby="converter-title">
-          <div class="card-head">
-            <div>
-              <h2 id="converter-title" data-i18n="converterTitle">和暦・西暦変換</h2>
-              <p data-i18n="converterSub">入力すると、その場で変換します</p>
-            </div>
-            <button type="button" class="ghost-btn" id="today-btn" data-i18n="thisYear">今年</button>
-          </div>
+    <p class="note" id="converter-note" aria-live="polite"></p>
+    <p class="actions">
+      <button type="button" id="today-btn" data-i18n="thisYear">今年</button>
+      <button type="button" id="copy-btn" data-i18n="copy">コピー</button>
+    </p>
+    <p class="sr" id="result-text" aria-live="polite"></p>
 
-          <div class="convert-row">
-            <div class="field">
-              <label for="western-year" data-i18n="western">西暦</label>
-              <div class="input-wrap">
-                <input id="western-year" type="number" inputmode="numeric" min="1868" max="9999" autocomplete="off" placeholder="2026">
-                <span class="unit" data-i18n="yearUnit">年</span>
-              </div>
-            </div>
-            <div class="equals" aria-hidden="true">=</div>
-            <div class="field">
-              <label for="era-year" data-i18n="wareki">和暦</label>
-              <div class="era-wrap">
-                <select id="era-select" aria-label="Era"></select>
-                <div class="input-wrap">
-                  <input id="era-year" type="number" inputmode="numeric" min="1" max="999" autocomplete="off" placeholder="8">
-                  <span class="unit" data-i18n="yearUnit">年</span>
-                </div>
-              </div>
-            </div>
-          </div>
+    <nav class="apps" aria-label="Apps">
+      <a href="https://english.sosiabroad.com/">SIM's 영어</a><i>·</i>
+      <a href="https://sosiabroad.com/" data-i18n="appSosiName">서시유학</a><i>·</i>
+      <a href="https://tokyogoa.github.io/green-line-tokyo/">Green Line Tokyo</a><i>·</i>
+      <a href="https://tokyogoa.github.io/pdf-baker/">PDF Baker</a><i>·</i>
+      <button type="button" id="age-toggle" data-i18n="ageTitle" aria-expanded="false">年齢計算</button>
+    </nav>
 
-          <div class="result" aria-live="polite">
-            <p id="result-text"></p>
-            <button type="button" class="copy-btn" id="copy-btn" data-i18n="copy">コピー</button>
-          </div>
-          <p class="note" id="converter-note" aria-live="polite"></p>
-
-          <div class="chips" aria-label="Quick years">
-            <button type="button" data-year="2019">2019</button>
-            <button type="button" data-year="1989">1989</button>
-            <button type="button" data-year="1926">1926</button>
-            <button type="button" data-year="1912">1912</button>
-            <button type="button" data-year="1868">1868</button>
-          </div>
-        </section>
-
-        <section class="card age" id="age" aria-labelledby="age-title">
-          <div class="card-head compact">
-            <div>
-              <h2 id="age-title" data-i18n="ageTitle">年齢計算</h2>
-              <p data-i18n="ageSub">生年月日から満年齢と和暦を表示</p>
-            </div>
-          </div>
-          <div class="age-row">
-            <div class="field">
-              <label for="birth-date" data-i18n="birth">生年月日</label>
-              <input id="birth-date" type="date">
-            </div>
-            <div class="field">
-              <label for="reference-date" data-i18n="reference">基準日</label>
-              <input id="reference-date" type="date">
-            </div>
-          </div>
-          <p class="age-result" id="age-result" aria-live="polite"></p>
-        </section>
-      </div>
-
-      <section class="apps" id="apps" aria-labelledby="apps-title">
-        <div class="apps-head">
-          <h2 id="apps-title" data-i18n="appsTitle">よく使うアプリ</h2>
-          <p data-i18n="appsSub">タップしてすぐ開く</p>
-        </div>
-        <div class="app-grid">
-          <a class="app-card" href="https://english.sosiabroad.com/">
-            <span class="app-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V6.5A2.5 2.5 0 0 1 6.5 4H20v13H6.5A2.5 2.5 0 0 0 4 19.5Z"/><path d="M4 19a2.5 2.5 0 0 1 2.5-2.5H20V20H6.5A2.5 2.5 0 0 1 4 19Z"/><path d="M8 8h8M8 11.5h5"/></svg></span>
-            <span class="app-text"><strong>SIM's 영어</strong><small data-i18n="appEnglish">英語を少しずつ、毎日</small></span>
-            <span class="arrow" aria-hidden="true">›</span>
-          </a>
-
-          <a class="app-card" href="https://sosiabroad.com/">
-            <span class="app-icon gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l1.7 5.2L19 10l-5.3 1.8L12 17l-1.7-5.2L5 10l5.3-1.8Z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z"/></svg></span>
-            <span class="app-text"><strong data-i18n="appSosiName">서시유학</strong><small data-i18n="appSosi">セブ留学の総費用を先に公開</small></span>
-            <span class="arrow" aria-hidden="true">›</span>
-          </a>
-
-          <a class="app-card" href="https://tokyogoa.github.io/green-line-tokyo/">
-            <span class="app-icon green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-            <span class="app-text"><strong>Green Line Tokyo</strong><small data-i18n="appParking">東京の無料駐車スポット探し</small></span>
-            <span class="arrow" aria-hidden="true">›</span>
-          </a>
-
-          <a class="app-card" href="https://tokyogoa.github.io/pdf-baker/">
-            <span class="app-icon slate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span>
-            <span class="app-text"><strong>PDF Baker</strong><small data-i18n="appPdf">PDFを手早く整える</small></span>
-            <span class="arrow" aria-hidden="true">›</span>
-          </a>
-
-
-          <a class="app-card" href="#age">
-            <span class="app-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></span>
-            <span class="app-text"><strong data-i18n="ageTitle">年齢計算</strong><small data-i18n="appAge">このページですぐ計算</small></span>
-            <span class="arrow" aria-hidden="true">›</span>
-          </a>
-        </div>
-        <p class="apps-note" data-i18n="appsNote">新しいアプリができたら、ここに足していきます。</p>
-      </section>
-    </div>
+    <section class="age" id="age" hidden>
+      <label><span data-i18n="birth">生年月日</span><input id="birth-date" type="date"></label>
+      <label><span data-i18n="reference">基準日</span><input id="reference-date" type="date"></label>
+      <p id="age-result" aria-live="polite"></p>
+    </section>
   </main>
 
   <footer>
-    <nav aria-label="Footer">
-      <a href="/about.html" data-i18n="about">サイト概要</a>
-      <a href="/guide.html" data-i18n="guide">利用ガイド</a>
-      <a href="/privacy.html" data-i18n="privacy">プライバシー</a>
-    </nav>
-    <p>© <span id="copyright-year">2026</span> wareki.org</p>
+    <a href="/about.html" data-i18n="about">サイト概要</a>
+    <a href="/guide.html" data-i18n="guide">利用ガイド</a>
+    <a href="/privacy.html" data-i18n="privacy">プライバシー</a>
+    <span>© <span id="copyright-year">2026</span> wareki.org</span>
   </footer>
 
-  <script src="/hub.js?v=2" defer></script>
+  <script src="/hub.js?v=3" defer></script>
 </body>
 </html>
