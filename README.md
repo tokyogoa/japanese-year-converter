@@ -1,2 +1,23 @@
-# japanese-year-converter
-japanese-year-converter, simple but great.
+# wareki.org
+
+和暦・西暦変換と年齢計算を入口に、毎日使うウェブアプリをまとめたハブサイト。
+GitHub Pages で公開され、`main` への反映がそのまま wareki.org に出る。
+
+## 構成
+
+- `index.html` — ハブ画面（変換器・年齢計算・アプリカード）
+- `hub.css` — デザイン（セ인트ポールの明るいグレー + タワーブリッジ・ブルー）
+- `hub.js` — 変換ロジックと言語（JA / KO / EN / ZH）
+- `about.html` / `guide.html` / `privacy.html` — 既存のサブページ（旧 `style.css` を使用）
+
+## アプリの追加
+
+1. `index.html` の `.app-grid` に `.app-card` を1枚追加する
+2. `hub.js` の `I18N` 各言語に説明文のキーを足す
+3. カードはタイトル + 一行説明だけ。増やすより、よく使う順に並べ替える
+
+## 変換の約束
+
+- 対応は明治（1868）から令和まで。切り替わりの年は両方の年号と日付を表示する
+- 年号側の上限（平成31年・昭和64年・大正15年・明治45年）を超えたら理由を表示する
+- 言語は保存され、次回も同じ言語で開く
