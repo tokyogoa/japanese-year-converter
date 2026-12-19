@@ -1,7 +1,7 @@
 "use strict";
 
 /* wareki.org hub — converter, age calculator, and app links.
-   To add an app: add one .app-card in index.html and its label keys below. */
+   To add an app: add one link in the .apps line in index.html. */
 
 const ERAS = [
   { id: "reiwa",  kanji: "令和", ko: "레이와",   en: "Reiwa",  zh: "令和", start: "2019-05-01", end: null,         offset: 2018, max: null },
@@ -13,78 +13,54 @@ const ERAS = [
 
 const I18N = {
   ja: {
-    skip: "アプリへ移動", eyebrow: "毎日使う道具を、ひとつの入口に", headline: "開いてすぐ、使える。",
-    today: (d, e) => `今日は <strong>${d}</strong> · <strong>${e}</strong>`,
-    converterTitle: "和暦・西暦変換", converterSub: "入力すると、その場で変換します", thisYear: "今年",
+    today: (d, e) => `今日は <strong>${d}</strong> · <strong>${e}</strong>`, thisYear: "今年",
     western: "西暦", wareki: "和暦", yearUnit: "年", copy: "コピー", copied: "コピーしました",
     result: (w, e) => `${w}年 = ${e}`,
     crossover: (y, prev, prevEnd, next, nextStart) => `${y}年は切り替わりの年です。${prev}は${prevEnd}まで、${next}は${nextStart}から。`,
     tooEarly: "1868年（明治元年）以降を入力してください。",
     eraEnded: (era, max) => `${era}は${max}年までです。`,
-    ageTitle: "年齢計算", ageSub: "生年月日から満年齢と和暦を表示", birth: "生年月日", reference: "基準日",
+    ageTitle: "年齢計算", birth: "生年月日", reference: "基準日",
     ageResult: (age, era) => era ? `満${age}歳 · ${era}生まれ` : `満${age}歳`,
-    ageFuture: "生年月日が基準日より後です。",
-    appsTitle: "よく使うアプリ", appsSub: "タップしてすぐ開く",
-    appEnglish: "英語を少しずつ、毎日", appSosiName: "서시유학", appSosi: "セブ留学の総費用を先に公開",
-    appParking: "東京の無料駐車スポット探し", appPdf: "PDFを手早く整える",
-    appAge: "このページですぐ計算", appsNote: "新しいアプリができたら、ここに足していきます。",
+    ageFuture: "生年月日が基準日より後です。", appSosiName: "서시유학",
     about: "サイト概要", guide: "利用ガイド", privacy: "プライバシー",
     title: "和暦・西暦変換と便利ツール | wareki.org"
   },
   ko: {
-    skip: "앱으로 이동", eyebrow: "매일 쓰는 도구를 하나의 입구에", headline: "열면 바로, 쓸 수 있게.",
-    today: (d, e) => `오늘은 <strong>${d}</strong> · <strong>${e}</strong>`,
-    converterTitle: "와레키·서력 변환", converterSub: "입력하면 그 자리에서 변환해요", thisYear: "올해",
+    today: (d, e) => `오늘은 <strong>${d}</strong> · <strong>${e}</strong>`, thisYear: "올해",
     western: "서력", wareki: "와레키", yearUnit: "년", copy: "복사", copied: "복사했어요",
     result: (w, e) => `${w}년 = ${e}`,
     crossover: (y, prev, prevEnd, next, nextStart) => `${y}년은 연호가 바뀌는 해예요. ${prev}는 ${prevEnd}까지, ${next}는 ${nextStart}부터예요.`,
     tooEarly: "1868년(메이지 원년) 이후를 입력해 주세요.",
     eraEnded: (era, max) => `${era}는 ${max}년까지예요.`,
-    ageTitle: "나이 계산기", ageSub: "생년월일로 만 나이와 와레키를 표시해요", birth: "생년월일", reference: "기준일",
+    ageTitle: "나이 계산기", birth: "생년월일", reference: "기준일",
     ageResult: (age, era) => era ? `만 ${age}세 · ${era}생` : `만 ${age}세`,
-    ageFuture: "생년월일이 기준일보다 뒤예요.",
-    appsTitle: "자주 쓰는 앱", appsSub: "눌러서 바로 열기",
-    appEnglish: "영어를 조금씩, 매일", appSosiName: "서시유학", appSosi: "세부 유학 총비용을 먼저 공개",
-    appParking: "도쿄 무료 주차 자리 찾기", appPdf: "PDF를 빠르게 다듬기",
-    appAge: "이 페이지에서 바로 계산", appsNote: "새 앱이 생기면 여기에 하나씩 더해갈게요.",
+    ageFuture: "생년월일이 기준일보다 뒤예요.", appSosiName: "서시유학",
     about: "사이트 소개", guide: "이용 안내", privacy: "개인정보",
     title: "와레키·서력 변환과 편리한 도구 | wareki.org"
   },
   en: {
-    skip: "Skip to apps", eyebrow: "Everyday tools, one front door", headline: "Open it. Use it.",
-    today: (d, e) => `Today is <strong>${d}</strong> · <strong>${e}</strong>`,
-    converterTitle: "Wareki ↔ Western year", converterSub: "Converts as you type", thisYear: "This year",
+    today: (d, e) => `Today is <strong>${d}</strong> · <strong>${e}</strong>`, thisYear: "This year",
     western: "Western", wareki: "Wareki", yearUnit: "", copy: "Copy", copied: "Copied",
     result: (w, e) => `${w} = ${e}`,
     crossover: (y, prev, prevEnd, next, nextStart) => `${y} is a changeover year: ${prev} ends ${prevEnd}, ${next} begins ${nextStart}.`,
     tooEarly: "Enter 1868 (Meiji 1) or later.",
     eraEnded: (era, max) => `${era} ended at year ${max}.`,
-    ageTitle: "Age calculator", ageSub: "Age and birth era from a birth date", birth: "Date of birth", reference: "As of",
+    ageTitle: "Age calculator", birth: "Date of birth", reference: "As of",
     ageResult: (age, era) => era ? `Age ${age} · born in ${era}` : `Age ${age}`,
-    ageFuture: "Date of birth is after the reference date.",
-    appsTitle: "Apps I use often", appsSub: "Tap to open",
-    appEnglish: "A little English, every day", appSosiName: "Sosi Abroad", appSosi: "Cebu study costs, up front",
-    appParking: "Free parking spots in Tokyo", appPdf: "Tidy up PDFs quickly",
-    appAge: "Calculate on this page", appsNote: "New apps will be added here as they arrive.",
+    ageFuture: "Date of birth is after the reference date.", appSosiName: "Sosi Abroad",
     about: "About", guide: "Guide", privacy: "Privacy",
     title: "Wareki converter and handy tools | wareki.org"
   },
   zh: {
-    skip: "跳到应用", eyebrow: "每天用的工具，一个入口", headline: "打开就能用。",
-    today: (d, e) => `今天是 <strong>${d}</strong> · <strong>${e}</strong>`,
-    converterTitle: "和历・西历转换", converterSub: "输入即转换", thisYear: "今年",
+    today: (d, e) => `今天是 <strong>${d}</strong> · <strong>${e}</strong>`, thisYear: "今年",
     western: "西历", wareki: "和历", yearUnit: "年", copy: "复制", copied: "已复制",
     result: (w, e) => `${w}年 = ${e}`,
     crossover: (y, prev, prevEnd, next, nextStart) => `${y}年是年号交替之年：${prev}到${prevEnd}，${next}从${nextStart}开始。`,
     tooEarly: "请输入1868年（明治元年）之后。",
     eraEnded: (era, max) => `${era}只到${max}年。`,
-    ageTitle: "年龄计算", ageSub: "由出生日期显示周岁与和历", birth: "出生日期", reference: "基准日",
+    ageTitle: "年龄计算", birth: "出生日期", reference: "基准日",
     ageResult: (age, era) => era ? `${age}岁 · ${era}出生` : `${age}岁`,
-    ageFuture: "出生日期晚于基准日。",
-    appsTitle: "常用应用", appsSub: "点按打开",
-    appEnglish: "每天学一点英语", appSosiName: "서시유학", appSosi: "先公开宿务留学总费用",
-    appParking: "东京免费停车位", appPdf: "快速整理 PDF",
-    appAge: "在本页直接计算", appsNote: "新应用会陆续加到这里。",
+    ageFuture: "出生日期晚于基准日。", appSosiName: "서시유학",
     about: "关于本站", guide: "使用指南", privacy: "隐私",
     title: "和历・西历转换与便利工具 | wareki.org"
   }
@@ -245,8 +221,13 @@ if (typeof document !== "undefined") {
   refInput.addEventListener("change", calculateAge);
   document.querySelectorAll(".lang button").forEach(btn =>
     btn.addEventListener("click", () => setLanguage(btn.dataset.lang)));
-  document.querySelectorAll("[data-year]").forEach(btn =>
-    btn.addEventListener("click", () => { westernInput.value = btn.dataset.year; fromWestern(); }));
+  const ageToggle=$("age-toggle"), ageBox=$("age");
+  ageToggle.addEventListener("click",()=>{
+    const open=ageBox.hidden;
+    ageBox.hidden=!open;
+    ageToggle.setAttribute("aria-expanded",String(open));
+    if(open) birthInput.focus();
+  });
   $("today-btn").addEventListener("click", () => {
     westernInput.value = new Date().getFullYear();
     fromWestern();
