@@ -60,10 +60,12 @@ main{flex:1;width:min(1080px,100%);margin:0 auto;padding:0 clamp(24px,6vw,64px);
   font-weight:200;letter-spacing:.01em;font-variant-numeric:tabular-nums}
 .side{min-width:0}
 .value input{width:4.4ch;min-width:0;font-size:clamp(32px,8.5vw,76px);line-height:1}
+#western-year{width:4.3ch;font-size:clamp(30px,8vw,72px);line-height:1.1;font-weight:200;text-align:center;text-align-last:center;cursor:pointer}
+#era-year{width:2.1ch;font-size:clamp(30px,8vw,72px);line-height:1.1;font-weight:200;text-align:center;text-align-last:center;cursor:pointer}
 .value span{font-size:clamp(15px,2.4vw,20px);font-weight:300;color:var(--muted)}
 .value select{appearance:none;-webkit-appearance:none;min-width:0;font-size:clamp(20px,5vw,44px);line-height:1.15;
   font-weight:300;cursor:pointer}
-.era input{width:1.7ch}
+
 .equals{position:relative;font-size:clamp(22px,4vw,34px);font-weight:200;color:var(--muted);
   padding-bottom:26px;background:transparent}
 input:focus,select:focus{outline:none}
@@ -102,8 +104,9 @@ footer a:hover{color:var(--ink)}
   main{padding:0 16px}
   .converter{gap:10px}
   .value{gap:3px;padding-bottom:10px}
-  .value input{font-size:9vw}
-  .value select{font-size:5.8vw}
+  .value input{font-size:8.5vw}
+  #western-year,#era-year{font-size:8vw}
+  .value select{font-size:5.4vw}
   .value span{font-size:14px}
   .equals{font-size:18px;padding-bottom:14px}
   .apps{gap:6px 22px;font-size:13.5px}
