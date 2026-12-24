@@ -21,7 +21,7 @@ const I18N = {
     eraEnded: (era, max) => `${era}は${max}年までです。`,
     ageTitle: "年齢計算", birth: "生年月日", reference: "基準日",
     ageResult: (age, era) => era ? `満${age}歳 · ${era}生まれ` : `満${age}歳`,
-    ageFuture: "生年月日が基準日より後です。", appSosiName: "서시유학",
+    ageFuture: "生年月日が基準日より後です。", appSosiName: "(準備中) 서시유학",
     about: "サイト概要", guide: "利用ガイド", privacy: "プライバシー",
     title: "和暦・西暦変換と便利ツール | wareki.org"
   },
@@ -34,7 +34,7 @@ const I18N = {
     eraEnded: (era, max) => `${era}는 ${max}년까지예요.`,
     ageTitle: "나이 계산기", birth: "생년월일", reference: "기준일",
     ageResult: (age, era) => era ? `만 ${age}세 · ${era}생` : `만 ${age}세`,
-    ageFuture: "생년월일이 기준일보다 뒤예요.", appSosiName: "서시유학",
+    ageFuture: "생년월일이 기준일보다 뒤예요.", appSosiName: "(준비중) 서시유학",
     about: "사이트 소개", guide: "이용 안내", privacy: "개인정보",
     title: "와레키·서력 변환과 편리한 도구 | wareki.org"
   },
@@ -47,7 +47,7 @@ const I18N = {
     eraEnded: (era, max) => `${era} ended at year ${max}.`,
     ageTitle: "Age calculator", birth: "Date of birth", reference: "As of",
     ageResult: (age, era) => era ? `Age ${age} · born in ${era}` : `Age ${age}`,
-    ageFuture: "Date of birth is after the reference date.", appSosiName: "Sosi Abroad",
+    ageFuture: "Date of birth is after the reference date.", appSosiName: "(Coming soon) Sosi Abroad",
     about: "About", guide: "Guide", privacy: "Privacy",
     title: "Wareki converter and handy tools | wareki.org"
   },
@@ -60,7 +60,7 @@ const I18N = {
     eraEnded: (era, max) => `${era}只到${max}年。`,
     ageTitle: "年龄计算", birth: "出生日期", reference: "基准日",
     ageResult: (age, era) => era ? `${age}岁 · ${era}出生` : `${age}岁`,
-    ageFuture: "出生日期晚于基准日。", appSosiName: "서시유학",
+    ageFuture: "出生日期晚于基准日。", appSosiName: "(筹备中) 서시유학",
     about: "关于本站", guide: "使用指南", privacy: "隐私",
     title: "和历・西历转换与便利工具 | wareki.org"
   }
@@ -142,35 +142,41 @@ if (typeof document !== "undefined") {
     note.textContent = message || "";
   }
 
+  const MAX_WESTERN = 2050;
+  function eraYearMax(era) { return era.max || (MAX_WESTERN - era.offset); }
+  function buildWesternOptions() {
+    let html = "";
+    for (let y = MAX_WESTERN; y >= 1868; y--) html += `<option value="${y}">${y}</option>`;
+    westernInput.innerHTML = html;
+  }
+  function buildEraYearOptions(era, selected) {
+    const max = eraYearMax(era);
+    let html = "";
+    for (let n = 1; n <= max; n++) {
+      const label = n === 1 && (lang === "ja" || lang === "zh") ? "元" : n;
+      html += `<option value="${n}">${label}</option>`;
+    }
+    eraYearInput.innerHTML = html;
+    eraYearInput.value = Math.min(Math.max(selected || 1, 1), max);
+  }
   function fromWestern() {
     if (updating) return;
     updating = true;
     const year = parseInt(westernInput.value, 10);
-    if (!westernInput.value) { eraYearInput.value = ""; clearResult(""); }
-    else if (!Number.isInteger(year) || year < 1868) { eraYearInput.value = ""; clearResult(t().tooEarly); }
-    else {
-      const era = eraForYear(year);
-      eraSelect.value = era.id;
-      eraYearInput.value = year - era.offset;
-      showResult(year, era);
-    }
+    const era = eraForYear(year);
+    eraSelect.value = era.id;
+    buildEraYearOptions(era, year - era.offset);
+    showResult(year, era);
     updating = false;
   }
   function fromEra() {
     if (updating) return;
     updating = true;
     const era = ERAS.find(e => e.id === eraSelect.value);
-    const eraYear = parseInt(eraYearInput.value, 10);
-    if (!eraYearInput.value) { westernInput.value = ""; clearResult(""); }
-    else {
-      const western = westernFromEra(era, eraYear);
-      if (western === null) {
-        westernInput.value = "";
-        clearResult(era.max ? t().eraEnded(eraName(era, lang), era.max) : t().tooEarly);
-      } else {
-        westernInput.value = western;
-        showResult(western, era);
-      }
+    const western = westernFromEra(era, parseInt(eraYearInput.value, 10));
+    if (western !== null) {
+      westernInput.value = western;
+      showResult(western, era);
     }
     updating = false;
   }
@@ -214,9 +220,13 @@ if (typeof document !== "undefined") {
     try { localStorage.setItem("wareki-lang", next); } catch (e) { /* private mode */ }
   }
 
-  westernInput.addEventListener("input", fromWestern);
-  eraSelect.addEventListener("change", fromEra);
-  eraYearInput.addEventListener("input", fromEra);
+  westernInput.addEventListener("change", fromWestern);
+  eraSelect.addEventListener("change", () => {
+    const era = ERAS.find(e => e.id === eraSelect.value);
+    buildEraYearOptions(era, parseInt(eraYearInput.value, 10) || 1);
+    fromEra();
+  });
+  eraYearInput.addEventListener("change", fromEra);
   birthInput.addEventListener("change", calculateAge);
   refInput.addEventListener("change", calculateAge);
   document.querySelectorAll(".lang button").forEach(btn =>
@@ -231,7 +241,6 @@ if (typeof document !== "undefined") {
   $("today-btn").addEventListener("click", () => {
     westernInput.value = new Date().getFullYear();
     fromWestern();
-    westernInput.focus();
   });
   copyBtn.addEventListener("click", async () => {
     const text = resultText.textContent;
@@ -244,6 +253,7 @@ if (typeof document !== "undefined") {
   });
 
   const now = new Date();
+  buildWesternOptions();
   westernInput.value = now.getFullYear();
   refInput.value = localIso(now);
   $("copyright-year").textContent = now.getFullYear();
