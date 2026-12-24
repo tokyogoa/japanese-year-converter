@@ -1,8 +1,8 @@
 
 /* wareki.org — concrete, light, proportion. Nothing else. */
 :root{
-  --wall:#f1f0ec; --wall-2:#e7e5df; --ink:#2b2b29; --muted:#8a877f;
-  --hair:#c9c5bb; --light:#fbfaf7; --accent:#9a3b2e;
+  --wall:#f8f7f4; --wall-2:#f1f0ec; --ink:#2b2b29; --muted:#96938a;
+  --hair:#ddd9d0; --light:#fdfcf9; --accent:#9a3b2e;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -12,10 +12,10 @@ body{
   -webkit-font-smoothing:antialiased;
   background:
     /* formwork tie holes — barely there */
-    radial-gradient(circle 3px at 12.5% 18%, rgba(0,0,0,.10) 2.5px, rgba(255,255,255,.35) 3.5px, transparent 4px),
-    radial-gradient(circle 3px at 87.5% 18%, rgba(0,0,0,.10) 2.5px, rgba(255,255,255,.35) 3.5px, transparent 4px),
-    radial-gradient(circle 3px at 12.5% 82%, rgba(0,0,0,.10) 2.5px, rgba(255,255,255,.35) 3.5px, transparent 4px),
-    radial-gradient(circle 3px at 87.5% 82%, rgba(0,0,0,.10) 2.5px, rgba(255,255,255,.35) 3.5px, transparent 4px),
+    radial-gradient(circle 3px at 12.5% 18%, rgba(0,0,0,.05) 2.5px, rgba(255,255,255,.35) 3.5px, transparent 4px),
+    radial-gradient(circle 3px at 87.5% 18%, rgba(0,0,0,.05) 2.5px, rgba(255,255,255,.35) 3.5px, transparent 4px),
+    radial-gradient(circle 3px at 12.5% 82%, rgba(0,0,0,.05) 2.5px, rgba(255,255,255,.35) 3.5px, transparent 4px),
+    radial-gradient(circle 3px at 87.5% 82%, rgba(0,0,0,.05) 2.5px, rgba(255,255,255,.35) 3.5px, transparent 4px),
     /* a slit of light falling from above */
     linear-gradient(180deg, var(--light) 0, rgba(247,245,239,0) 46%),
     linear-gradient(180deg, var(--wall) 0, var(--wall-2) 100%);
@@ -53,7 +53,7 @@ main{flex:1;width:min(1080px,100%);margin:0 auto;padding:0 clamp(24px,6vw,64px);
 .converter::before{content:"";position:absolute;left:50%;top:-18%;bottom:-14%;width:1px;
   background:linear-gradient(180deg,transparent,var(--hair) 22%,var(--hair) 78%,transparent)}
 .side label{display:block;margin-bottom:18px;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.34em;text-indent:.34em}
-.value{display:flex;align-items:baseline;justify-content:center;gap:6px;
+.value{display:flex;align-items:baseline;justify-content:center;gap:6px;min-height:64px;
   border-bottom:1px solid var(--hair);padding-bottom:14px;transition:border-color .3s}
 .value:focus-within{border-bottom-color:var(--ink)}
 .value input,.value select{border:0;background:transparent;text-align:center;padding:0;
@@ -81,7 +81,7 @@ input:focus,select:focus{outline:none}
 .apps{margin-top:clamp(64px,12vh,112px);padding-top:26px;border-top:1px solid var(--hair);
   display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:8px 30px;
   font-size:14px;font-weight:500;letter-spacing:.05em}
-.apps a,.apps button{padding:8px 0;color:var(--ink);opacity:.82;transition:opacity .25s}
+.apps a,.apps button{padding:12px 0;color:var(--ink);opacity:.82;transition:opacity .25s}
 .apps a:hover,.apps button:hover{opacity:1}
 .apps i{display:none}
 
