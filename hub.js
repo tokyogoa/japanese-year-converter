@@ -13,6 +13,7 @@ const ERAS = [
 
 const I18N = {
   ja: {
+    headline: "和暦・西暦",
     today: (d, e) => `今日は <strong>${d}</strong> · <strong>${e}</strong>`, thisYear: "今年",
     western: "西暦", wareki: "和暦", yearUnit: "年", copy: "コピー", copied: "コピーしました",
     result: (w, e) => `${w}年 = ${e}`,
@@ -26,6 +27,7 @@ const I18N = {
     title: "和暦・西暦変換と便利ツール | wareki.org"
   },
   ko: {
+    headline: "와레키 · 서력",
     today: (d, e) => `오늘은 <strong>${d}</strong> · <strong>${e}</strong>`, thisYear: "올해",
     western: "서력", wareki: "와레키", yearUnit: "년", copy: "복사", copied: "복사했어요",
     result: (w, e) => `${w}년 = ${e}`,
@@ -39,6 +41,7 @@ const I18N = {
     title: "와레키·서력 변환과 편리한 도구 | wareki.org"
   },
   en: {
+    headline: "Wareki · Western",
     today: (d, e) => `Today is <strong>${d}</strong> · <strong>${e}</strong>`, thisYear: "This year",
     western: "Western", wareki: "Wareki", yearUnit: "", copy: "Copy", copied: "Copied",
     result: (w, e) => `${w} = ${e}`,
@@ -52,6 +55,7 @@ const I18N = {
     title: "Wareki converter and handy tools | wareki.org"
   },
   zh: {
+    headline: "和历 · 西历",
     today: (d, e) => `今天是 <strong>${d}</strong> · <strong>${e}</strong>`, thisYear: "今年",
     western: "西历", wareki: "和历", yearUnit: "年", copy: "复制", copied: "已复制",
     result: (w, e) => `${w}年 = ${e}`,
