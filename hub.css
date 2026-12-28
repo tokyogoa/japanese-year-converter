@@ -94,7 +94,7 @@ select:focus{outline:none}
 
 /* apps: numbered index rows, hairline separated */
 .apps{grid-area:apps;border-top:1px solid var(--hair);
-  display:grid;grid-template-columns:repeat(5,1fr)}
+  display:grid;grid-template-columns:repeat(6,1fr)}
 .apps a,.apps button{display:flex;flex-direction:column;gap:7px;align-items:flex-start;text-align:left;
   padding:20px 22px 22px;font-size:14.5px;font-weight:500;letter-spacing:.02em;color:var(--navy);
   border-left:1px solid var(--hair);transition:background .25s}
